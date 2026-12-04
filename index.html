@@ -286,10 +286,18 @@ $('btnSave').onclick=()=>{
 /* ---- الرسائل بالفرنسية ---- */
 const frDate=s=>s?s.split('-').reverse().join('/'):'—';
 const frDur=m=>!m?'':m===12?'1 an':m+' mois';
+const CLIENT_HOST='http://cf.business-cloud-neo.ru';
+// في رسالة العميل: الخادم دائماً CLIENT_HOST مهما كان الخادم المحفوظ
+function clientLink(s){
+  if(/^https?:\/\//i.test(s.code||''))return s.code.trim().replace(/^https?:\/\/[^\/\s]+/i,CLIENT_HOST);
+  if(s.username&&s.password)return `${CLIENT_HOST}/get.php?username=${encodeURIComponent(s.username)}&password=${encodeURIComponent(s.password)}&type=m3u_plus&output=ts`;
+  return '';
+}
 function msgFR(s,t){
   const dl=daysLeft(s.expireDate),L=[];
   const info=()=>{
-    L.push(/^https?:/.test(s.code||'')?`🔗 *Lien M3U :* ${s.code}`:s.code?`🔢 *Code :* ${s.code}`:'');
+    const lk=clientLink(s);
+    L.push(lk?`🔗 *Lien M3U :* ${lk}`:s.code?`🔢 *Code :* ${s.code}`:'');
     if(s.username)L.push(`👤 *Identifiant :* ${s.username}`);
     if(s.password)L.push(`🔑 *Mot de passe :* ${s.password}`);
     if(getStart(s))L.push(`🛒 *Date d'achat :* ${frDate(getStart(s))}`);
