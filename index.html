@@ -205,7 +205,8 @@ function card(s){
   <div class="top"><span class="nm">${esc(s.name||'بدون اسم')}</span>
     <span class="badge ${s.status==='due'?'b-due':'b-paid'}">${s.status==='due'?'⚠ دين':'✓ مدفوع'}</span>
     ${dl!==null&&dl<=0?'<span class="badge b-exp">منتهي</span>':dl!==null&&dl<=7?'<span class="badge b-soon">ينتهي قريباً</span>':''}
-    ${un?'<span class="badge b-un">بلا اسم</span>':''}</div>
+    ${un?'<span class="badge b-un">بلا اسم</span>':''}
+    ${s.lastRenewal?`<span class="badge b-un">🔁 جُدّد ${esc(s.lastRenewal)}</span>`:''}</div>
   <div class="dates">
     <div class="box"><small>📅 الشراء</small><div>${esc(st||na)}</div></div>
     <div class="box"><small>⏱ المدة</small><div class="ar">${s.months?monthsAr(s.months):na}</div></div>
