@@ -299,8 +299,8 @@ function msgFR(s,t){
   const info=()=>{
     const lk=clientLink(s);
     L.push(lk?`🔗 *Lien M3U :* ${lk}`:s.code?`🔢 *Code :* ${s.code}`:'');
-    if(s.username)L.push(`👤 *Username :* ${s.username}`);
-    if(s.password)L.push(`🔑 *Password :* ${s.password}`);
+    if(s.username)L.push(`👤 Username : ${s.username}`);
+    if(s.password)L.push(`🔑 Password : ${s.password}`);
     if(getStart(s))L.push(`🛒 *Date d'achat :* ${frDate(getStart(s))}`);
     if(s.months)L.push(`⏱ *Durée :* ${frDur(s.months)}`);
     L.push(`📅 *Expiration :* ${frDate(s.expireDate)}`);
